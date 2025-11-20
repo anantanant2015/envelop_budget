@@ -7,6 +7,34 @@ defmodule EnvelopeBudget.Budget do
   alias EnvelopeBudget.Repo
 
   alias EnvelopeBudget.Budget.Envelope
+  alias EnvelopeBudget.Budget.Allocation
+
+  def allocate_funds(income, envelope, amount) do
+    Repo.transaction(fn ->
+      # create allocation record
+      {:ok, _allocation} =
+        %Allocation{}
+        |> Allocation.changeset(%{income_id: income.id, envelope_id: envelope.id, amount: amount})
+        |> Repo.insert()
+
+      # subtract income
+      Ecto.Changeset.change(income, amount: income.amount - amount)
+      |> Repo.update!()
+
+      # add to envelope
+      Ecto.Changeset.change(envelope, balance: envelope.balance + amount)
+      |> Repo.update!()
+    end)
+  end
+
+  def spend_from_envelope(envelope, amount) do
+    if envelope.balance < amount do
+      {:error, :insufficient_funds}
+    else
+      Ecto.Changeset.change(envelope, balance: envelope.balance(-amount))
+      |> Repo.update!()
+    end
+  end
 
   @doc """
   Returns the list of envelopes.
