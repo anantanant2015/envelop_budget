@@ -18,4 +18,19 @@ defmodule EnvelopeBudget.BudgetFixtures do
 
     envelope
   end
+
+  @doc """
+  Generate a income.
+  """
+  def income_fixture(attrs \\ %{}) do
+    {:ok, income} =
+      attrs
+      |> Enum.into(%{
+        amount: "120.5",
+        period: "some period"
+      })
+      |> EnvelopeBudget.Budget.create_income()
+
+    income
+  end
 end

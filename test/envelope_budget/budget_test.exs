@@ -58,4 +58,60 @@ defmodule EnvelopeBudget.BudgetTest do
       assert %Ecto.Changeset{} = Budget.change_envelope(envelope)
     end
   end
+
+  describe "incomes" do
+    alias EnvelopeBudget.Budget.Income
+
+    import EnvelopeBudget.BudgetFixtures
+
+    @invalid_attrs %{period: nil, amount: nil}
+
+    test "list_incomes/0 returns all incomes" do
+      income = income_fixture()
+      assert Budget.list_incomes() == [income]
+    end
+
+    test "get_income!/1 returns the income with given id" do
+      income = income_fixture()
+      assert Budget.get_income!(income.id) == income
+    end
+
+    test "create_income/1 with valid data creates a income" do
+      valid_attrs = %{period: "some period", amount: "120.5"}
+
+      assert {:ok, %Income{} = income} = Budget.create_income(valid_attrs)
+      assert income.period == "some period"
+      assert income.amount == Decimal.new("120.5")
+    end
+
+    test "create_income/1 with invalid data returns error changeset" do
+      assert {:error, %Ecto.Changeset{}} = Budget.create_income(@invalid_attrs)
+    end
+
+    test "update_income/2 with valid data updates the income" do
+      income = income_fixture()
+      update_attrs = %{period: "some updated period", amount: "456.7"}
+
+      assert {:ok, %Income{} = income} = Budget.update_income(income, update_attrs)
+      assert income.period == "some updated period"
+      assert income.amount == Decimal.new("456.7")
+    end
+
+    test "update_income/2 with invalid data returns error changeset" do
+      income = income_fixture()
+      assert {:error, %Ecto.Changeset{}} = Budget.update_income(income, @invalid_attrs)
+      assert income == Budget.get_income!(income.id)
+    end
+
+    test "delete_income/1 deletes the income" do
+      income = income_fixture()
+      assert {:ok, %Income{}} = Budget.delete_income(income)
+      assert_raise Ecto.NoResultsError, fn -> Budget.get_income!(income.id) end
+    end
+
+    test "change_income/1 returns a income changeset" do
+      income = income_fixture()
+      assert %Ecto.Changeset{} = Budget.change_income(income)
+    end
+  end
 end
