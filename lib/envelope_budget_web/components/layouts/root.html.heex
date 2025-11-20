@@ -25,12 +25,34 @@
           setTheme(localStorage.getItem("phx:theme") || "system");
         }
         window.addEventListener("storage", (e) => e.key === "phx:theme" && setTheme(e.newValue || "system"));
-        
+
         window.addEventListener("phx:set-theme", (e) => setTheme(e.target.dataset.phxTheme));
       })();
     </script>
   </head>
   <body>
+    <header class="px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between border-b border-zinc-100 py-3 text-sm">
+        <div class="flex items-center gap-4">
+          <a href="/">
+            Home
+          </a>
+          <a href="/envelopes">
+            Envelopes
+          </a>
+
+          <a href="/incomes">
+            Incomes
+          </a>
+
+          <a href="/allocations">
+            Allocations
+          </a>
+
+          <a href="/expenses">Expenses</a>
+        </div>
+      </div>
+    </header>
     {@inner_content}
   </body>
 </html>
