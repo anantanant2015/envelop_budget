@@ -18,6 +18,11 @@ defmodule EnvelopeBudgetWeb.Router do
     pipe_through :browser
 
     get "/", PageController, :home
+
+    live "/envelopes", EnvelopeLive.Index, :index
+    live "/envelopes/new", EnvelopeLive.Form, :new
+    live "/envelopes/:id", EnvelopeLive.Show, :show
+    live "/envelopes/:id/edit", EnvelopeLive.Form, :edit
   end
 
   # Other scopes may use custom stacks.
