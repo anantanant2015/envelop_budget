@@ -33,4 +33,18 @@ defmodule EnvelopeBudget.BudgetFixtures do
 
     income
   end
+
+  @doc """
+  Generate a allocation.
+  """
+  def allocation_fixture(attrs \\ %{}) do
+    {:ok, allocation} =
+      attrs
+      |> Enum.into(%{
+        amount: "120.5"
+      })
+      |> EnvelopeBudget.Budget.create_allocation()
+
+    allocation
+  end
 end
