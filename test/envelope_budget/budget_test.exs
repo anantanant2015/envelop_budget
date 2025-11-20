@@ -168,4 +168,62 @@ defmodule EnvelopeBudget.BudgetTest do
       assert %Ecto.Changeset{} = Budget.change_allocation(allocation)
     end
   end
+
+  describe "expenses" do
+    alias EnvelopeBudget.Budget.Expense
+
+    import EnvelopeBudget.BudgetFixtures
+
+    @invalid_attrs %{description: nil, amount: nil, spent_at: nil}
+
+    test "list_expenses/0 returns all expenses" do
+      expense = expense_fixture()
+      assert Budget.list_expenses() == [expense]
+    end
+
+    test "get_expense!/1 returns the expense with given id" do
+      expense = expense_fixture()
+      assert Budget.get_expense!(expense.id) == expense
+    end
+
+    test "create_expense/1 with valid data creates a expense" do
+      valid_attrs = %{description: "some description", amount: "120.5", spent_at: ~U[2025-11-19 04:59:00Z]}
+
+      assert {:ok, %Expense{} = expense} = Budget.create_expense(valid_attrs)
+      assert expense.description == "some description"
+      assert expense.amount == Decimal.new("120.5")
+      assert expense.spent_at == ~U[2025-11-19 04:59:00Z]
+    end
+
+    test "create_expense/1 with invalid data returns error changeset" do
+      assert {:error, %Ecto.Changeset{}} = Budget.create_expense(@invalid_attrs)
+    end
+
+    test "update_expense/2 with valid data updates the expense" do
+      expense = expense_fixture()
+      update_attrs = %{description: "some updated description", amount: "456.7", spent_at: ~U[2025-11-20 04:59:00Z]}
+
+      assert {:ok, %Expense{} = expense} = Budget.update_expense(expense, update_attrs)
+      assert expense.description == "some updated description"
+      assert expense.amount == Decimal.new("456.7")
+      assert expense.spent_at == ~U[2025-11-20 04:59:00Z]
+    end
+
+    test "update_expense/2 with invalid data returns error changeset" do
+      expense = expense_fixture()
+      assert {:error, %Ecto.Changeset{}} = Budget.update_expense(expense, @invalid_attrs)
+      assert expense == Budget.get_expense!(expense.id)
+    end
+
+    test "delete_expense/1 deletes the expense" do
+      expense = expense_fixture()
+      assert {:ok, %Expense{}} = Budget.delete_expense(expense)
+      assert_raise Ecto.NoResultsError, fn -> Budget.get_expense!(expense.id) end
+    end
+
+    test "change_expense/1 returns a expense changeset" do
+      expense = expense_fixture()
+      assert %Ecto.Changeset{} = Budget.change_expense(expense)
+    end
+  end
 end

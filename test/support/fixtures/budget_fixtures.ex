@@ -47,4 +47,20 @@ defmodule EnvelopeBudget.BudgetFixtures do
 
     allocation
   end
+
+  @doc """
+  Generate a expense.
+  """
+  def expense_fixture(attrs \\ %{}) do
+    {:ok, expense} =
+      attrs
+      |> Enum.into(%{
+        amount: "120.5",
+        description: "some description",
+        spent_at: ~U[2025-11-19 04:59:00Z]
+      })
+      |> EnvelopeBudget.Budget.create_expense()
+
+    expense
+  end
 end

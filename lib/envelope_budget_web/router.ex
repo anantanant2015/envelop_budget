@@ -33,6 +33,11 @@ defmodule EnvelopeBudgetWeb.Router do
     live "/allocations/new", AllocationLive.Form, :new
     live "/allocations/:id", AllocationLive.Show, :show
     live "/allocations/:id/edit", AllocationLive.Form, :edit
+
+    live "/expenses", ExpenseLive.Index, :index
+    live "/expenses/new", ExpenseLive.Form, :new
+    live "/expenses/:id", ExpenseLive.Show, :show
+    live "/expenses/:id/edit", ExpenseLive.Form, :edit
   end
 
   # Other scopes may use custom stacks.
